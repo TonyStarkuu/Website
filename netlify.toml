@@ -17,6 +17,6 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
-  for = "/*.{png,jpg,jpeg,webp,gif,svg}"
+  for = "/*.{png,jpg,jpeg,webp,gif,svg,mp4,webm}"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

@@ -14,23 +14,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .2s}
 .nav-links a:hover{color:var(--gold)}
-#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 48px 72px;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,rgba(230,48,48,0.1) 0%,transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(245,166,35,0.07) 0%,transparent 50%);z-index:0}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr minmax(320px,44%);gap:0 56px;align-items:stretch;padding:80px 0 72px 48px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 40%,rgba(230,48,48,0.08) 0%,transparent 50%),radial-gradient(ellipse at 15% 85%,rgba(245,166,35,0.07) 0%,transparent 50%);z-index:0}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,166,35,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,0.03) 1px,transparent 1px);background-size:64px 64px;z-index:0}
-.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1}
-.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(68px,11vw,148px);line-height:.87;position:relative;z-index:1;letter-spacing:2px}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 152px);padding-right:8px}
+.hero-video-wrap{position:relative;z-index:1;align-self:stretch;width:100%;min-height:100%;height:100%;margin:-80px 0 -72px 0;border-left:1px solid rgba(245,166,35,0.18);background:var(--mid2);overflow:hidden}
+.hero-video-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,0.35) 0%,transparent 28%);pointer-events:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(68px,11vw,148px);line-height:.87;letter-spacing:2px}
 .hero-name span{color:var(--gold)}
-.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:22px;position:relative;z-index:1;line-height:1.8}
-.hero-cta{margin-top:44px;position:relative;z-index:1;display:flex;gap:14px}
+.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:22px;line-height:1.8}
+.hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
 .btn-primary{font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;font-size:12px;text-transform:uppercase;padding:13px 34px;background:var(--gold);color:#000;border:none;cursor:pointer;transition:transform .15s,background .2s;font-weight:600}
 .btn-primary:hover{background:#ffba38;transform:translateY(-2px)}
 .btn-outline{font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;font-size:12px;text-transform:uppercase;padding:12px 34px;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.15);cursor:pointer;transition:border-color .2s,color .2s}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-.hero-scroll{position:absolute;right:48px;bottom:48px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero-scroll{margin-top:48px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .hero-scroll span{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;writing-mode:vertical-rl}
 .scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2s ease-in-out infinite}
 @keyframes sp{0%,100%{opacity:.25;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
-.hero-stats{display:flex;gap:48px;position:relative;z-index:1;margin-top:60px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06)}
+.hero-stats{display:flex;gap:48px;margin-top:60px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap}
+@media (max-width:960px){#hero{grid-template-columns:1fr;gap:0;padding:96px 24px 72px}.hero-content{min-height:auto;padding-right:0}.hero-video-wrap{order:-1;min-height:min(56vh,480px);height:auto;margin:-96px -24px 36px -24px;border-left:none;border-bottom:1px solid rgba(245,166,35,0.18)}.hero-scroll{margin-top:32px}}
+@media (max-width:600px){nav{padding:16px 24px}.hero-video-wrap{min-height:min(50vh,400px)}section{padding:72px 24px}}
 .stat-item strong{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--gold);display:block;letter-spacing:1px}
 .stat-item span{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif}
 .marquee-wrap{overflow:hidden;background:var(--gold);padding:13px 0}
@@ -119,20 +125,27 @@ footer{padding:20px 48px;border-top:1px solid rgba(255,255,255,0.05);display:fle
 
 <section id="hero">
   <div class="hero-bg"></div><div class="hero-grid"></div>
-  <div class="hero-eyebrow">Visual Designer · Art Director · Photographer — Manila, PH</div>
-  <h1 class="hero-name">RANDELL<br><span>RICAMARA</span></h1>
-  <p class="hero-sub">Game Design · Social Media · Advertising · Landing Pages<br>Branding · Corporate · Product Marketing · Photography</p>
-  <div class="hero-cta">
-    <button class="btn-primary" onclick="go('work')">View Portfolio</button>
-    <button class="btn-outline" onclick="go('contact')">Get in Touch</button>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Visual Designer · Art Director · Photographer — Manila, PH</div>
+    <h1 class="hero-name">RANDELL<br><span>RICAMARA</span></h1>
+    <p class="hero-sub">Game Design · Social Media · Advertising · Landing Pages<br>Branding · Corporate · Product Marketing · Photography</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="go('work')">View Portfolio</button>
+      <button class="btn-outline" onclick="go('contact')">Get in Touch</button>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat-item"><strong>5+</strong><span>Years</span></div>
+      <div class="stat-item"><strong>100+</strong><span>Projects</span></div>
+      <div class="stat-item"><strong>8</strong><span>Disciplines</span></div>
+      <div class="stat-item"><strong>∞</strong><span>Drive</span></div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
   </div>
-  <div class="hero-stats reveal">
-    <div class="stat-item"><strong>5+</strong><span>Years</span></div>
-    <div class="stat-item"><strong>100+</strong><span>Projects</span></div>
-    <div class="stat-item"><strong>8</strong><span>Disciplines</span></div>
-    <div class="stat-item"><strong>∞</strong><span>Drive</span></div>
+  <div class="hero-video-wrap reveal">
+    <video class="hero-video" autoplay muted loop playsinline aria-label="Portfolio showcase reel">
+      <source src="public/video/hf_20260521_083752_df83e323-5da2-4c2a-aba4-c03b31743e59.mp4" type="video/mp4"/>
+    </video>
   </div>
-  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
 <div class="marquee-wrap">
